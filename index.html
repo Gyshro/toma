@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide com Animação Mobile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      overflow-x: hidden;
+    }
+
+    .slider {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .slide {
+      position: absolute;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      width: 100%;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .slide img {
+      max-width: 80%;
+      height: auto;
+      position: relative;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .text {
+      margin-top: 15px;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #333;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    /* Balão de fala */
+    .balloon {
+      position: absolute;
+      top: -30px;
+      right: -10px;
+      background: white;
+      border: 2px solid black;
+      border-radius: 10px;
+      padding: 8px;
+      max-width: 60vw;
+      font-size: 14px;
+      text-align: left;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 0.6s;
+      word-wrap: break-word;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 20px;
+      border-width: 12px 12px 0;
+      border-style: solid;
+      border-color: white transparent transparent transparent;
+      transform: rotate(180deg);
+    }
+
+    /* Botões de navegação */
+    .navigation {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-sizing: border-box;
+    }
+
+    .arrow {
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      font-size: 28px;
+      padding: 12px 18px;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: background 0.3s;
+      touch-action: manipulation;
+    }
+
+    .arrow:hover {
+      background: rgba(0,0,0,0.9);
+    }
+
+    /* Botão do último slide */
+    .btn-final {
+      padding: 15px 25px;
+      font-size: 18px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+      text-decoration: none;
+      margin-top: 20px;
+    }
+
+    .btn-final:hover {
+      background: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Ajustes responsivos */
+    @media (max-width: 600px) {
+      .balloon {
+        font-size: 12px;
+        padding: 6px;
+        top: -25px;
+        right: 0;
+        max-width: 70vw;
+      }
+      .slide img {
+        max-width: 70%;
+      }
+      .text {
+        font-size: 14px;
+      }
+      .arrow {
+        font-size: 24px;
+        padding: 10px 14px;
+      }
+      .btn-final {
+        font-size: 16px;
+        padding: 12px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="slider">
+    <!-- SLIDE 1 -->
+    <div class="slide active">
+      <div style="position: relative; display: inline-block;">
+        <img src="3.png" alt="Personagem 1">
+        <div class="balloon">Droga tô tão abarrotada hoje... e o que diabo é esse doido que apareceu ai? Esquisito</div>
+      </div>
+      <div class="text">...</div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="4.png" alt="Personagem 2">
+        <div class="balloon">Olá, eu trouxe uma carta pra você! Alguém entregou ela especialmente pra você por que se importa muito, demorô?</div>
+      </div>
+      <div class="text">( pq ela ta com essa cara de cansada? )</div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="5.png" alt="Personagem 3">
+        <div class="balloon">ô seu zé pilintra, dá no pé. num tá vendo que eu tô ocupada não? todo dia isso maluco, logo agora. vai da o cu pulano corda</div>
+      </div>
+      <div class="text">'' ele parece um viado kkkkkk''</div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="6.png" alt="Personagem 4">
+        <div class="balloon">Que isso? Ô minha querida, me disseram que se eu não entregasse isso pra você iam capar minhas bolas. Além do mais vai ser bom pra você, então para de me xingar ai, eu não sou tchola não</div>
+      </div>
+      <div class="text">''ela ta me julgando, deve ta achando q sou tchola''</div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="7.png" alt="Personagem 5">
+        <div class="balloon">Não posso faze nada também, que saco. Anda logo ô trombolho</div>
+      </div>
+      <div class="text">"certeza que ele é tchola"</div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="8.png" alt="Personagem 6">
+        <div class="balloon">pega logo aqui, eu só tô fazendo meu trabalho e você não vai se arrepender nao, anda logo que eu tenho que ir ali caga</div>
+      </div>
+      <div class="text">"certeza que ela acha que eu sou tchola"</div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="9.png" alt="Personagem 7">
+        <div class="balloon">tá bom, na pé daqui ô tchola. eu sei que tu é tchola, se manda</div>
+      </div>
+      <div class="text">"kkkkkkk tchola"</div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="10.png" alt="Personagem 8">
+        <div class="balloon">agora vamo lê essa paradinha aqui</div>
+      </div>
+      <div class="text">hmm oq será</div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide">
+      <div style="position: relative; display: inline-block;">
+        <img src="10.png" alt="Personagem 9">
+        <div class="balloon">bom, vamos ver né?</div>
+      </div>
+      <div class="text"></div>
+    </div>
+
+    <!-- SLIDE 10 (Botão Final) -->
+    <div class="slide">
+      <a href="mensagem.html" class="btn-final">Abrir</a>
+    </div>
+
+    <div class="navigation">
+      <button class="arrow" onclick="prevSlide()">&#8592;</button>
+      <button class="arrow" onclick="nextSlide()">&#8594;</button>
+    </div>
+  </div>
+
+  <script>
+    let slides = document.querySelectorAll('.slide');
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      let newIndex = (currentSlide + 1) % slides.length;
+      showSlide(newIndex);
+    }
+
+    function prevSlide() {
+      let newIndex = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(newIndex);
+    }
+  </script>
+</body>
+</html>

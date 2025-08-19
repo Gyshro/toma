@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mensagem</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f8f8f8;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .start-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .start-screen img {
+      width: 150px;
+      max-width: 70%;
+      height: auto;
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #0056b3;
+    }
+
+    .message-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px;
+      height: 100vh;
+      width: 100%;
+      background: white;
+      overflow-y: auto;
+    }
+
+    .message-header {
+      margin-bottom: 20px;
+    }
+
+    .message-header h3 {
+      margin: 5px 0;
+      font-size: 18px;
+    }
+
+    .message-content {
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: left;
+      max-width: 600px;
+      margin: 0 auto;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 600px) {
+      .btn {
+        font-size: 16px;
+        padding: 12px 25px;
+      }
+
+      .message-content {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <div class="start-screen" id="startScreen">
+    <img src="cartinha.png" alt="Cartinha">
+    <button class="btn" onclick="openMessage()">Ler</button>
+  </div>
+
+  <!-- TELA DA MENSAGEM -->
+  <div class="message-screen" id="messageScreen">
+    <div class="message-header">
+      <h3>De: Tchola</h3>
+      <h3>Para: Cereja</h3>
+    </div>
+    <div class="message-content" id="messageText"></div>
+  </div>
+
+  <!-- Música -->
+  <audio id="bgMusic" src="msc.mp3" loop></audio>
+
+  <script>
+    const fullMessage = `Ei, espero que o entregador tenha sido gente boa com você, sem atrapalhar ou te incomodar com o jeito tchola dele. Tomara que ele não tenha feito você se estressar, porque você já carrega tanto no dia a dia, né? E por falar em dia, você merecia o paraíso. Calma... não um paraíso distante depois de morrer, o intocável de almas boas do que só existem em promessas ou em sonhos inalcançáveis, ou justamente o que você acha que não merece. 
+
+É o paraíso que se constrói nos seus detalhes, no sossego que você quase nunca se permite seja físico ou mental e no abraço que deveria te esperar sempre que o peso do mundo tenta te curvar, até quando te recusam um docinho! É o paraíso que mora em você e, ao mesmo tempo, deveria ser servido a você como recompensa por tudo o que é, por tudo o que faz e até pelo que carrega em silêncio.
+
+E obviamente não preciso nem dizer que você já é uma moldura vislumbrante que infelizmente atrai até mau olhado, consequentemente até mesmo.... presenças ruins que querem te assolar de madrugada, te fazendo usar uma lavanda? E assim como toda bela arte, sempre existe uma pichação que tenta ocultar o real vislumbre que você carrega. Você não é uma obra que geralmente fica guardada em museus inacessíveis, mas é do tipo que caminha pelas ruas e resistem ao tempo e inspiram sem precisar de moldura e sem se desgastar também em sua essência. Cada coisa que você faz é uma pincelada firme, cada recomeço seu é como uma cor nova que dá mais sentido à tela, e cada lágrima que você enxuga é um traço de brilho que reforça a beleza do quadro inteiro. 
+
+E talvez seja exatamente isso que me encanta: você não precisa de palco para ser imensa, porque já é uma narrativa em movimento e já é um capricho nas pequenas distrações do cotidiano, desde o momento em que você belisca a própria cara pra estourar espinha até quando você faz aqueles dentinhos tentando imitar um labubu feliz.
+
+E, ainda que você insista em achar que é só uma tentativa entre tantas, eu já consigo ver lá na frente: você conquistando seus espaços, passando naquele concurso, viajando para a China, rodando o mundo inteiro como se fosse o próprio mapa que estivesse te aguardando. E quando isso acontecer, não vai ser surpresa, vai ser só o reflexo do que você sempre foi: grande demais para caber nos limites que tentaram te impor ou pior, nos próprios que você tenta se impor.
+
+Porque, no fim, você não é apenas alguém que merece o paraíso. Você é o próprio paraíso acontecendo, caída do próprio céu e a sorte é de quem te tem por perto pra vislumbrar essa pessoa bela que você é.`;
+
+    let index = 0;
+    const speed = 50; // Velocidade da digitação (ms por caractere)
+
+    function typeWriter() {
+      if (index < fullMessage.length) {
+        document.getElementById("messageText").innerHTML += fullMessage.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+      }
+    }
+
+    function openMessage() {
+      document.getElementById("startScreen").style.display = "none";
+      document.getElementById("messageScreen").style.display = "flex";
+
+      const music = document.getElementById("bgMusic");
+      music.play().catch(() => {
+        console.log("Reprodução automática bloqueada. Usuário precisa interagir.");
+      });
+
+      typeWriter();
+    }
+  </script>
+
+</body>
+</html>
